@@ -85,3 +85,9 @@ a { color: var(--verde2); }
 figure.p55 img { width: 55%; }
 
 table[data-curta] { break-inside: avoid; }
+/* folha de consulta rápida: compacta para continuar cabendo em uma página */
+.cheat .card { padding: 2.2mm 3.4mm; font-size: 9.4pt; }
+.cheat .card p { margin: 0 0 1.4mm; }
+.cheat .card h3 { margin-bottom: 1mm; }
+.cheat .grid2 { gap: 3mm; }
+.cheat .fluxo { margin: 1.5mm 0 3mm; }

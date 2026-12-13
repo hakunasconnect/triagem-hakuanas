@@ -1,5 +1,6 @@
 import { novoContexto, foto, marcar, limpar, rolarDialog, rolarAte, cadastrar, salvarFicha, fim, nota, DIR, INSCRICOES } from './lib.mjs';
 import { writeFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
 
 const { page, erros } = await novoContexto();
 page.on('dialog', d => { nota('  (confirm nativo: ' + d.message().slice(0, 90) + ')'); d.dismiss(); });
@@ -89,7 +90,7 @@ await passo('importar', async () => {
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.locator('#import').click(); await page.waitForTimeout(400);
   await foto(page, '40-importar-1', { marks: [['#use-ocr', 1], ['#import-file', 2]] });
-  await page.locator('#import-file').setInputFiles(new URL('./lista-ficticia.csv', import.meta.url).pathname.slice(1)); await page.waitForTimeout(1800);
+  await page.locator('#import-file').setInputFiles(fileURLToPath(new URL('./lista-ficticia.csv', import.meta.url))); await page.waitForTimeout(1800);
   await foto(page, '41-importar-2', { marks: [['#auto-mode', 1], ['#manual-mode', 2]] });
   await rolarDialog(page, 'fim');
   await foto(page, '42-importar-3', { marks: [['#confirm-source-review', 1], ['#confirm-import', 2]] });

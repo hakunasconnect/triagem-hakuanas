@@ -2,15 +2,16 @@
 import { chromium } from '../../node_modules/@playwright/test/index.mjs';
 import http from 'node:http';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
 
 export const DIR = new URL('./', import.meta.url);
-export const SHOTS = new URL('./shots/', import.meta.url).pathname.slice(1);
+export const SHOTS = fileURLToPath(new URL('./shots/', import.meta.url));
 await mkdir(SHOTS, { recursive: true });
 const html = await readFile(new URL('../../dist/index.html', import.meta.url));
 export const srv = http.createServer((q, r) => { const raiz = q.url === '/' || q.url.startsWith('/?'); r.writeHead(raiz ? 200 : 404, { 'Content-Type': 'text/html; charset=utf-8' }); r.end(raiz ? html : ''); });
 await new Promise(ok => srv.listen(0, '127.0.0.1', ok));
 export const URL_APP = 'http://127.0.0.1:' + srv.address().port + '/';
-export const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || process.env.LOCALAPPDATA + '/ms-playwright/chromium-1248/chrome-win64/chrome.exe' });
+export const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || (process.env.LOCALAPPDATA + '/ms-playwright/chromium-1248/chrome-win64/chrome.exe') });
 export const log = [];
 export const nota = (m) => { log.push(m); console.log(m); };
 

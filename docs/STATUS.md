@@ -278,3 +278,15 @@ Resultados: 354/354 testes unitários; janela do app no Chromium real em celular
 Limites não testados: o script **não foi executado no Google de verdade** (o simulador prova estrutura e contrato, não o comportamento do Google); a migração 0009 **ainda não foi aplicada** no Supabase de produção (pendente do responsável; sem ela o servidor devolve erro ao gravar uma inscrição); nenhuma inscrição real foi gravada nem lida; layout da janela só visto em Chromium (não em celular físico). O formulário e a janela do app funcionam só no site, não no arquivo offline (política de segurança do arquivo).
 
 Próximo item: aplicar a 0009, executar `criarFormulario` e `testarConexao` na conta da coordenação e fazer um envio real de teste.
+
+## Manual e Tutorial do Triador atualizados (25/11/2026)
+
+Pedido: PDFs de tutorial e manual completos, específicos e em linguagem clara. Causa: o manual (24/11) não cobria o catálogo de TOPs, a janela "Iniciar outra sessão de TOP", o painel do manual no app, os detalhes de "Minha pista" e do formulário, nem o painel /admin (usuários, papéis, pistas, WhatsApp, alertas).
+
+Arquivos: `docs/manual/corpo.html` (manual, 63 páginas, novo capítulo 13 da coordenação), `docs/manual/tutorial.html` (novo, 19 páginas, 10 passos + 2 exercícios com resultados conferidos em `evaluate`), `build.mjs` (`--doc=tutorial`, versão do `package.json`, comparação de títulos sem pontuação), `shots-novos.mjs` (telas novas, dados inventados, rede simulada), `lib.mjs`/`shots-desktop.mjs` (caminhos portáveis), `estilo.css` (folha de consulta cabe em 1 página), 47 imagens em `img/` refeitas, `publicado/` (manual + tutorial públicos), `scripts/build.mjs` (copia o tutorial para `dist/manual/`), `.gitignore`.
+
+Verificação: `verificar.mjs` (sem marcadores, sem `undefined`, sumário bate com as páginas); texto dos dois PDFs sem `docs.google.com`/`viewform`; `tests/manual-no-app.test.mjs` 4/4; `node --test tests/*.test.mjs`: 397/399, as 2 falhas são de `tests/pdf.test.mjs` (`Promise.try` ausente no Node 22.23 com o pdfjs instalado), fora do manual. Telas tiradas em Chromium Linux com `xlsx` 0.18.5 do registro npm só para este ensaio (o bloqueio do proxy impediu o tarball oficial); `package.json` e lockfile intactos.
+
+Limites: nenhuma tela foi vista em celular físico ou impressa; as telas do /admin vêm de banco simulado, não do Supabase real; o link do tutorial ainda não está no painel "Manual do triador" do app (só o manual); o texto do capítulo 13 descreve o que o código faz hoje, sem teste ao vivo com WhatsApp. Sem commit nem publicação.
+
+Próximo item: decidir se o app mostra também "Abrir/Baixar tutorial"; teste real de dois aparelhos para as pistas.

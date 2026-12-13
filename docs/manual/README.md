@@ -1,8 +1,15 @@
-# Manual do Triador (PDF)
+# Manual e Tutorial do Triador (PDF)
 
 Fontes do manual em PDF entregue aos hakunas que fazem a triagem. O texto está em `corpo.html`, o estilo em `estilo.css` e as figuras
 (telas reais do app, com participantes inventados) em `img/`. O PDF de uso interno (`saida/`) **não** é versionado: é gerado por `build.mjs`.
 Só a **versão pública** (sem o link do formulário) fica no Git, em `publicado/`, porque é ela que o app abre e baixa (ver "Versão que vai para o site").
+
+## Dois PDFs
+
+- **Manual** (`corpo.html`): completo, com o capítulo 13 da coordenação (painel /admin). `node build.mjs`.
+- **Tutorial** (`tutorial.html`): primeira triagem em 10 passos + 2 exercícios de treino. `node build.mjs --doc=tutorial`.
+- Os dois usam `estilo.css` e as mesmas figuras em `img/`. O rodapé cita a versão do app lida de `package.json`.
+- `publicado/` guarda os dois (versão pública, `--publico`); `scripts/build.mjs` copia ambos para `dist/manual/`.
 
 ## Gerar o PDF
 
@@ -33,7 +40,10 @@ e vem de `docs/manual/publicado/Manual-do-Triador-Triagem-Hakunas.pdf`, que o `n
   nenhum dado real é tocado. Veja `shots-log.txt` e confira as marcas numeradas antes de gerar o PDF.
 - Critérios (Apêndice A): `node capturar-abas.mjs` regrava os `aba-*.txt`; só `aba-book.txt` é usado pelo build.
 - Texto: edite `corpo.html`. Reveja sempre os capítulos 7 (cores e exclusões) e 10 (WhatsApp) quando mudar cálculo ou alertas.
-- O rodapé do PDF cita a versão do app (`v1.8.3`, em `build.mjs`): atualize junto.
+- Telas novas (TOP do calendário, Minha pista, Iniciar outro TOP, painel do manual e painel /admin com banco simulado):
+  `node shots-novos.mjs && node otimizar.mjs`. Em Linux, `CHROME_PATH` aponta para o Chromium (por exemplo `/opt/pw-browsers/chromium-*/chrome-linux64/chrome`).
+- O rodapé do PDF cita a versão do app, lida de `package.json`. Atualize também as datas e a versão na capa de `corpo.html` e `tutorial.html`.
+- O sumário compara só letras e números ao localizar os títulos no PDF (o pdf.js pode omitir pontuação).
 
 ## O que o manual não prova
 
